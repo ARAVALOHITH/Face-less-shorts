@@ -13,6 +13,11 @@ export async function fetchContentSummary() {
   return data.data;
 }
 
+export async function fetchContentById(id) {
+  const { data } = await apiClient.get(`/content/${id}`);
+  return data.data;
+}
+
 export async function createContentItem(payload) {
   const { data } = await apiClient.post('/content', payload);
   return data.data;

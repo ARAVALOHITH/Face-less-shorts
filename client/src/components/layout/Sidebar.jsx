@@ -4,6 +4,7 @@ import {
   Clapperboard,
   FolderKanban,
   LayoutDashboard,
+  Lightbulb,
   Settings,
   Tags,
   X,
@@ -12,6 +13,7 @@ import { cn } from '../../utils/cn';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/topics', label: 'Topics', icon: Lightbulb },
   { to: '/pipeline', label: 'Content Pipeline', icon: FolderKanban },
   { to: '/categories', label: 'Categories', icon: Tags },
   { to: '/settings', label: 'Settings', icon: Settings },

@@ -19,9 +19,19 @@ const DashboardPage = lazy(() =>
     default: m.DashboardPage,
   }))
 );
+const TopicsPage = lazy(() =>
+  import('../features/topics/TopicsPage').then((m) => ({
+    default: m.TopicsPage,
+  }))
+);
 const PipelinePage = lazy(() =>
   import('../features/pipeline/PipelinePage').then((m) => ({
     default: m.PipelinePage,
+  }))
+);
+const ContentWorkspacePage = lazy(() =>
+  import('../features/briefs/ContentWorkspacePage').then((m) => ({
+    default: m.ContentWorkspacePage,
   }))
 );
 const CategoriesPage = lazy(() =>
@@ -87,10 +97,26 @@ export function Router() {
               }
             />
             <Route
+              path="/topics"
+              element={
+                <Suspense fallback={<RouteFallback />}>
+                  <TopicsPage />
+                </Suspense>
+              }
+            />
+            <Route
               path="/pipeline"
               element={
                 <Suspense fallback={<RouteFallback />}>
                   <PipelinePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/pipeline/:id"
+              element={
+                <Suspense fallback={<RouteFallback />}>
+                  <ContentWorkspacePage />
                 </Suspense>
               }
             />

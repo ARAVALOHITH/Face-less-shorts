@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Eye,
@@ -399,6 +400,14 @@ export function PipelinePage() {
                         </td>
                         <td className="px-5 py-3.5 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1">
+                            <Link
+                              to={`/pipeline/${item.id}`}
+                              aria-label={`Open brief for ${item.title}`}
+                              title="Research & Brief"
+                              className="inline-flex h-8 items-center justify-center rounded-lg px-2 text-slate-600 hover:bg-slate-100 hover:text-indigo-600"
+                            >
+                              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
                             <Button
                               variant="ghost"
                               size="sm"
@@ -471,6 +480,12 @@ export function PipelinePage() {
                         Updated {formatShortDate(item.updatedAt)}
                       </span>
                       <div className="flex items-center gap-1">
+                        <Link
+                          to={`/pipeline/${item.id}`}
+                          className="inline-flex h-8 items-center rounded-lg px-2.5 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                        >
+                          Brief
+                        </Link>
                         <Button
                           variant="ghost"
                           size="sm"

@@ -1,4 +1,5 @@
-import { Pencil } from 'lucide-react';
+import { BookOpen, Pencil } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Modal } from '../../components/ui/Modal';
@@ -82,10 +83,18 @@ export function ContentDetailModal({ item, isOpen, onClose, onEdit }) {
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-4">
           <Button variant="secondary" onClick={onClose}>
             Close
           </Button>
+          <Link
+            to={`/pipeline/${item.id}`}
+            onClick={onClose}
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-white px-3.5 text-sm font-medium text-slate-700 ring-1 ring-inset ring-slate-200 shadow-xs hover:bg-slate-50"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+            Research & Brief
+          </Link>
           <Button
             onClick={() => {
               onClose();

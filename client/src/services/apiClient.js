@@ -64,7 +64,7 @@ function isAuthEndpoint(url = '') {
   );
 }
 
-async function performSingleFlightRefresh() {
+export async function performSingleFlightRefresh() {
   if (!refreshPromise) {
     const csrfToken = getCsrfTokenFromCookie();
     refreshPromise = axios

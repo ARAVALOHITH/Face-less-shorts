@@ -12,6 +12,7 @@ import authRoutes from './modules/auth/auth.routes.js';
 import categoryRoutes from './modules/categories/category.routes.js';
 import contentRoutes from './modules/content/content.routes.js';
 import healthRoutes from './modules/health/health.routes.js';
+import topicRoutes from './modules/topics/topic.routes.js';
 import workspaceRoutes from './modules/workspaces/workspace.routes.js';
 
 export function createApp() {
@@ -59,6 +60,7 @@ export function createApp() {
   app.use('/api/v1/workspaces', workspaceRoutes);
   app.use('/api/v1/categories', categoryRoutes);
   app.use('/api/v1/content', contentRoutes);
+  app.use('/api/v1/topics', topicRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

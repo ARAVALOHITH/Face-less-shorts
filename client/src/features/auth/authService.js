@@ -1,4 +1,8 @@
-import { apiClient, getCsrfTokenFromCookie } from '../../services/apiClient';
+import {
+  apiClient,
+  getCsrfTokenFromCookie,
+  performSingleFlightRefresh,
+} from '../../services/apiClient';
 
 export async function registerAccount(payload) {
   const { data } = await apiClient.post('/auth/register', payload);
@@ -15,8 +19,7 @@ export async function refreshAuthSession() {
   if (!csrfToken) {
     return null;
   }
-  const { data } = await apiClient.post('/auth/refresh');
-  return data.data;
+  return performSingleFlightRefresh();
 }
 
 export async function logoutAccount() {
